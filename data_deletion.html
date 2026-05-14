@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wortreich - Data Deletion Request</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; color: #333; line-height: 1.6; }
+        h1 { color: #1E293B; }
+        h2 { color: #444; margin-top: 30px; }
+        form { background: #f8f4f0; padding: 24px; border-radius: 8px; margin: 20px 0; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; margin-top: 16px; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; box-sizing: border-box; }
+        textarea { height: 100px; resize: vertical; }
+        button { margin-top: 20px; background: #C8956C; color: white; border: none; padding: 12px 32px; border-radius: 6px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #A0714E; }
+        .success { display: none; background: #d4edda; color: #155724; padding: 16px; border-radius: 6px; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Wortreich - Data Deletion Request</h1>
+    <p><strong>Last updated:</strong> May 14, 2026</p>
+
+    <h2>Request your data to be deleted</h2>
+    <p>If you would like to delete your data from Wortreich, please fill out the form below. We will process your request within 30 days.</p>
+
+    <form id="deleteForm" action="https://formsubmit.co/ahmo1990@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Wortreich Data Deletion Request">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://shahabson.github.io/wortreich-privacy/data_deletion.html?success=true">
+
+        <label for="email">Email address associated with your account</label>
+        <input type="email" name="email" id="email" placeholder="your@email.com" required>
+
+        <label for="reason">Reason for deletion (optional)</label>
+        <textarea name="reason" id="reason" placeholder="Tell us why you'd like your data deleted (optional)"></textarea>
+
+        <button type="submit">Submit Deletion Request</button>
+    </form>
+
+    <div class="success" id="successMsg">
+        Your data deletion request has been submitted. We will process it within 30 days.
+    </div>
+
+    <h2>What data is deleted</h2>
+    <p>When you request data deletion, the following data will be removed:</p>
+    <ul>
+        <li>Your display name and email address</li>
+        <li>Your profile photo URL</li>
+        <li>Your learning progress, XP, and streak data stored on our servers</li>
+        <li>Your leaderboard entries</li>
+    </ul>
+
+    <h2>What data is retained</h2>
+    <p>Local data stored on your device (such as app preferences and offline progress) is not affected by a server-side deletion request. You can clear this data by uninstalling the app.</p>
+
+    <script>
+        if (window.location.search.includes('success=true')) {
+            document.getElementById('deleteForm').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
